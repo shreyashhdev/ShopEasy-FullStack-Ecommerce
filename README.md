@@ -1,34 +1,7 @@
+
 # ShopEasy – Full-Stack E-Commerce (React + Spring Boot + MySQL + JWT + Razorpay)
 
-```
-ecommerce-app/
-├── README.md
-├── .gitignore
-├── backend/                         <- Spring Boot (Java 17, Maven)
-│   ├── pom.xml
-│   ├── .env.example                 <- copy to .env (secrets, never committed)
-│   └── src/main/
-│       ├── resources/application.properties
-│       └── java/com/shop/ecommerce/
-│           ├── EcommerceApplication.java
-│           ├── config/      SecurityConfig, DataSeeder
-│           ├── security/    JwtService, JwtAuthFilter, AppUserDetailsService
-│           ├── entity/      User, Product, Cart, CartItem, CustomerOrder, OrderItem, Payment (+ enums)
-│           ├── repository/  Spring Data JPA interfaces
-│           ├── dto/         Dtos.java (request/response records + validation)
-│           ├── service/     AuthService, ProductService, CartService, OrderService, RazorpayService
-│           ├── controller/  AuthController, ProductController, CartController, OrderController
-│           └── exception/   ApiException, GlobalExceptionHandler
-└── frontend/                        <- React 18 + Vite
-    ├── package.json, vite.config.js, index.html, .env.example
-    └── src/
-        ├── main.jsx, App.jsx, index.css
-        ├── api/axios.js             <- axios instance + JWT interceptor
-        ├── context/                 AuthContext, CartContext
-        ├── components/              Navbar, ProductCard, ProductImage, ProtectedRoute
-        ├── pages/                   Home, Login, Register, Products, ProductDetails, Cart, Checkout, Orders, AdminProducts
-        └── utils/format.js
-```
+
 
 ## 1. Install these first
 | Tool | Version | Check |
@@ -115,7 +88,7 @@ Open http://localhost:5173
 - Public registration always creates role `USER`.
 
 ## Known limitations (be honest about these in an interview)
-- **The Java backend was not compiled or run by me** (no Maven/JDK toolchain or Maven Central access in my environment). Only the React frontend was built (`npm run build` succeeds). Expect to fix small compile/version issues; paste any error and it can be fixed quickly.
+- Testing status: The Spring Boot backend was successfully compiled and run locally using Java 17 and Maven, with MySQL connectivity verified. Frontend registration and login were also tested. The Razorpay payment flow has not been verified end-to-end because valid Razorpay test credentials have not been configured.
 - **The Razorpay flow has not been run end-to-end** (needs your test keys).
 - JWT is stored in `localStorage` (simple, but readable by injected JavaScript/XSS; httpOnly cookies are safer).
 - No refresh tokens, email verification, password reset, pagination, image upload (images are URLs) or automated tests.
@@ -123,3 +96,4 @@ Open http://localhost:5173
 - Stock is checked at add-to-cart/checkout and reduced after payment; two simultaneous buyers could oversell the last unit (needs locking).
 - Seed product images are `placehold.co` placeholders with the product name, not real photos.
 - `ddl-auto=update` is for learning; use Flyway/Liquibase in production.
+
